@@ -3,25 +3,39 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Node.js Starter</title>
+    <title>Arithmetic Calculator</title>
     <link rel="stylesheet" href="/styles.css">
     <script type="module" src="/app.js"></script>
   </head>
   <body>
     <main>
-      <header>
-        <h1>Node.js Starter</h1>
-        <p>A starting point for your web app, with a browser interface and a Node.js API.</p>
-      </header>
+      <h1>Arithmetic Calculator</h1>
 
-      <section class="panel" aria-labelledby="status-heading">
-        <h2 id="status-heading">Server status</h2>
-        <p class="status" id="status" role="status">Checking the server…</p>
-        <div class="actions">
-          <button type="button" id="check">Check again</button>
-          <a href="/api/health">View API response</a>
+      <form class="panel" id="calculator">
+        <div class="fields">
+          <label for="first-number">First number
+            <input id="first-number" type="number" step="any" required>
+          </label>
+          <label for="operation">Operation
+            <select id="operation">
+              <option value="add">Add (+)</option>
+              <option value="subtract">Subtract (−)</option>
+              <option value="multiply">Multiply (×)</option>
+              <option value="divide">Divide (÷)</option>
+            </select>
+          </label>
+          <label for="second-number">Second number
+            <input id="second-number" type="number" step="any" required>
+          </label>
         </div>
-      </section>
+
+        <button type="submit">Calculate</button>
+
+        <div class="result">
+          <span id="result-label">Result</span>
+          <output id="result" for="first-number operation second-number" aria-labelledby="result-label">—</output>
+        </div>
+      </form>
     </main>
   </body>
 </html>

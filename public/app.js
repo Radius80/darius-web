@@ -1,27 +1,35 @@
-const status = document.querySelector('#status');
-const checkButton = document.querySelector('#check');
+const form = document.querySelector('#calculator');
+const firstNumber = document.querySelector('#first-number');
+const operation = document.querySelector('#operation');
+const secondNumber = document.querySelector('#second-number');
+const output = document.querySelector('#result');
+const formatNumber = new Intl.NumberFormat('en', { maximumSignificantDigits: 16 });
 
-async function checkServer() {
-  checkButton.disabled = true;
-  status.dataset.state = 'checking';
-  status.textContent = 'Checking the server…';
+const operations = {
+  add: (left, right) => left + right,
+  subtract: (left, right) => left - right,
+  multiply: (left, right) => left * right,
+  divide: (left, right) => left / right,
+};
 
-  try {
-    const response = await fetch('/api/health');
-    if (!response.ok) {
-      throw new Error(`Health check returned HTTP ${response.status}`);
-    }
+form.addEventListener('input', () => {
+  output.textContent = '—';
+  output.classList.remove('error');
+});
 
-    const health = await response.json();
-    status.dataset.state = 'online';
-    status.textContent = `Online · Node.js ${health.node}`;
-  } catch {
-    status.dataset.state = 'offline';
-    status.textContent = 'The server did not respond. Try again.';
-  } finally {
-    checkButton.disabled = false;
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const right = secondNumber.valueAsNumber;
+  const result = operations[operation.value](firstNumber.valueAsNumber, right);
+  let error = '';
+
+  if (operation.value === 'divide' && right === 0) {
+    error = 'Cannot divide by zero.';
+  } else if (!Number.isFinite(result)) {
+    error = 'This result is outside the supported range.';
   }
-}
 
-checkButton.addEventListener('click', checkServer);
-void checkServer();
+  output.classList.toggle('error', Boolean(error));
+  output.textContent = error || formatNumber.format(result || 0);
+});

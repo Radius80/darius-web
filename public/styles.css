@@ -16,22 +16,11 @@ main {
   padding: clamp(3rem, 12vh, 8rem) clamp(1.25rem, 5vw, 3rem) 3rem;
 }
 
-h1, h2, p {
-  margin: 0;
-}
-
 h1 {
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
-  line-height: 1.02;
+  margin: 0;
+  font-size: clamp(2.25rem, 7vw, 3.75rem);
+  line-height: 1.05;
   letter-spacing: -0.06em;
-}
-
-header p {
-  max-width: 32rem;
-  margin-top: 1rem;
-  color: #466057;
-  font-size: 1.125rem;
-  line-height: 1.55;
 }
 
 .panel {
@@ -42,44 +31,33 @@ header p {
   background: #fff;
 }
 
-h2 {
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.status {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 0.65rem;
-  color: #466057;
+label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
-.status::before {
-  flex: 0 0 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  background: #687872;
-  content: "";
-}
-
-.status[data-state="online"]::before {
-  background: #19804f;
-}
-
-.status[data-state="offline"]::before {
-  background: #b34b35;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  margin-top: 1.5rem;
+input, select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #9db5aa;
+  border-radius: 0.5rem;
+  color: inherit;
+  background: #fff;
+  font: 400 1rem system-ui, sans-serif;
 }
 
 button {
+  margin-top: 1.25rem;
   min-height: 2.75rem;
   padding: 0.6rem 0.95rem;
   border: 0;
@@ -95,17 +73,44 @@ button:hover {
   background: #124332;
 }
 
-button:disabled {
-  opacity: 0.65;
-  cursor: default;
+.result {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 0.65rem;
+  background: #eef4f0;
 }
 
-a {
-  color: #185741;
-  text-underline-offset: 0.2em;
+.result span {
+  color: #466057;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+output {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+output.error {
+  color: #9b3322;
+  font-size: 1rem;
 }
 
 :focus-visible {
   outline: 2px solid #185741;
   outline-offset: 4px;
+}
+
+@media (max-width: 36rem) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
 }

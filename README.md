@@ -1,6 +1,6 @@
-# Node.js Starter
+# Arithmetic Calculator
 
-A small web app using Node.js, HTML, CSS, and browser JavaScript. Open the home page to check the server status. The browser gets that status from `GET /api/health`.
+A small Node.js web app that adds, subtracts, multiplies, and divides two numbers. The calculator runs in the browser. The server's status is available at `GET /api/health`.
 
 ## Run on your laptop
 
@@ -25,5 +25,5 @@ On the Ubuntu computer hosting the app, stop the server if it is already running
 | --- | --- |
 | `public/index.html` | Page layout and text |
 | `public/styles.css` | Page styles |
-| `public/app.js` | Browser code that fetches and shows server status |
+| `public/app.js` | Calculator logic that runs in the browser |
 | `server.js` | HTTP server and API routes |
