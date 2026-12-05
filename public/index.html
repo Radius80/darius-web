@@ -3,15 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Arithmetic Calculator</title>
+    <title>Darius's app</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&amp;display=swap">
     <link rel="stylesheet" href="/styles.css">
     <script type="module" src="/app.js"></script>
   </head>
   <body>
     <main>
-      <h1>Arithmetic Calculator</h1>
+      <header class="app-header">
+        <h1>Darius's app</h1>
+        <h2 id="calculator-title">Arithmetic Calculator</h2>
+      </header>
 
-      <form class="panel" id="calculator">
+      <form class="panel" id="calculator" aria-labelledby="calculator-title">
         <div class="fields">
           <label for="first-number">First number
             <input id="first-number" type="number" step="any" required>
