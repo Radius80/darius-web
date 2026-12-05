@@ -1,0 +1,111 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172d27;
+  background: #eef4f0;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  box-sizing: border-box;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: clamp(3rem, 12vh, 8rem) clamp(1.25rem, 5vw, 3rem) 3rem;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+
+header p {
+  max-width: 32rem;
+  margin-top: 1rem;
+  color: #466057;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.panel {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #ceded5;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  color: #466057;
+}
+
+.status::before {
+  flex: 0 0 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #687872;
+  content: "";
+}
+
+.status[data-state="online"]::before {
+  background: #19804f;
+}
+
+.status[data-state="offline"]::before {
+  background: #b34b35;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.95rem;
+  border: 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #185741;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #124332;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+a {
+  color: #185741;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid #185741;
+  outline-offset: 4px;
+}
