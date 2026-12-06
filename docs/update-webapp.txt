@@ -9,7 +9,7 @@ then deploys the update to the existing onrender.com link.
 
    Open an Ubuntu terminal and run these commands.
 
-   cd ~/Documents/repos/Web
+   cd ~/Documents/repos/Web/ScotlandJob
    git status --short --branch
 
    The first line should show main. If you have no unfinished app edits,
@@ -19,8 +19,8 @@ then deploys the update to the existing onrender.com link.
 
 2. Edit and test the app on your laptop
 
-   Open the Web folder in your editor. Pick the file that matches what
-   you want to change.
+   Open the ScotlandJob folder in your editor. Pick the file that matches
+   what you want to change.
 
    public/index.html   Page text and layout
    public/styles.css   Colours, fonts, and spacing
