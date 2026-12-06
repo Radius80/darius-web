@@ -33,3 +33,89 @@ form.addEventListener('submit', (event) => {
   output.classList.toggle('error', Boolean(error));
   output.textContent = error || formatNumber.format(result || 0);
 });
+
+const commentForm = document.querySelector('#comment-form');
+const commentInput = document.querySelector('#txt_Comment');
+const commentsPane = document.querySelector('#blb_Comments');
+const commentButton = document.querySelector('#submit-comment');
+const historyButton = document.querySelector('#show-history');
+const commentPrompt = document.querySelector('#comment-prompt');
+const commentStatus = document.querySelector('#comment-status');
+const formatCommentDate = new Intl.DateTimeFormat(undefined, { dateStyle: 'long' });
+let lastCommentDate;
+
+function appendComment({ text, createdAt }) {
+  const timestamp = new Date(createdAt);
+  const date = timestamp.toDateString();
+  if (date !== lastCommentDate) {
+    const heading = document.createElement('time');
+    heading.className = 'comment-date';
+    heading.dateTime = createdAt;
+    heading.textContent = formatCommentDate.format(timestamp);
+    commentsPane.append(heading);
+    lastCommentDate = date;
+  }
+
+  const entry = document.createElement('p');
+  entry.className = 'comment-entry';
+  entry.textContent = `user-${text}`;
+  commentsPane.append(entry);
+}
+
+async function updateComments(options, render) {
+  const saving = options?.method === 'POST';
+  const failureMessage = saving ? 'Could not save the comment.' : 'Could not load comment history.';
+  commentButton.disabled = true;
+  historyButton.disabled = true;
+  commentStatus.textContent = saving ? 'Saving comment…' : 'Loading history…';
+
+  try {
+    const response = await fetch('/api/comments', options);
+    const data = await response.json();
+    if (!response.ok) {
+      commentStatus.textContent = data.error || failureMessage;
+      return;
+    }
+
+    render(data);
+    commentsPane.scrollTop = commentsPane.scrollHeight;
+    commentStatus.textContent = saving ? 'Comment saved.' : 'History loaded.';
+  } catch {
+    commentStatus.textContent = failureMessage;
+  } finally {
+    commentButton.disabled = false;
+    historyButton.disabled = false;
+  }
+}
+
+commentForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const text = commentInput.value;
+  if (!text.trim()) {
+    commentStatus.textContent = 'Enter a comment first.';
+    commentInput.focus();
+    return;
+  }
+
+  updateComments({
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text }),
+  }, (comment) => {
+    commentPrompt.hidden = true;
+    appendComment(comment);
+    if (commentInput.value === text) {
+      commentInput.value = '';
+    }
+  });
+});
+
+historyButton.addEventListener('click', () => {
+  updateComments(undefined, (history) => {
+    commentPrompt.hidden = history.length > 0;
+    commentPrompt.textContent = 'No saved comments yet.';
+    commentsPane.replaceChildren(commentPrompt);
+    lastCommentDate = undefined;
+    history.forEach(appendComment);
+  });
+});

@@ -1,0 +1,55 @@
+import { mkdir } from 'node:fs/promises';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const selectComments = 'SELECT body AS text, created_at AS "createdAt" FROM comments ORDER BY created_at, id';
+
+function createTable(idType) {
+  return `CREATE TABLE IF NOT EXISTS comments (
+    id ${idType} PRIMARY KEY,
+    body TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  )`;
+}
+
+export async function openCommentsStore() {
+  if (process.env.DATABASE_URL) {
+    const { Pool } = await import('pg');
+    const pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      connectionTimeoutMillis: 5000,
+    });
+    pool.on('error', (error) => console.error('PostgreSQL connection error:', error));
+    await pool.query(createTable('BIGINT GENERATED ALWAYS AS IDENTITY'));
+
+    return {
+      async list() {
+        const { rows } = await pool.query(selectComments);
+        return rows;
+      },
+      async add({ text, createdAt }) {
+        await pool.query('INSERT INTO comments (body, created_at) VALUES ($1, $2)', [text, createdAt]);
+      },
+    };
+  }
+
+  // Render's default filesystem can lose its contents when the service stops.
+  if (process.env.RENDER === 'true' && !process.env.COMMENTS_DB_PATH) {
+    return null;
+  }
+
+  const path = process.env.COMMENTS_DB_PATH
+    || fileURLToPath(new URL('./data/comments.sqlite', import.meta.url));
+  await mkdir(dirname(path), { recursive: true });
+  const { DatabaseSync } = await import('node:sqlite');
+  const database = new DatabaseSync(path);
+  database.exec('PRAGMA busy_timeout = 5000');
+  database.exec(createTable('INTEGER'));
+
+  const list = database.prepare(selectComments);
+  const insert = database.prepare('INSERT INTO comments (body, created_at) VALUES (?, ?)');
+  return {
+    list: () => list.all(),
+    add: ({ text, createdAt }) => insert.run(text, createdAt),
+  };
+}

@@ -40,6 +40,23 @@
           <output id="result" for="first-number operation second-number" aria-labelledby="result-label">—</output>
         </div>
       </form>
+
+      <section class="panel" aria-labelledby="comments-title">
+        <h2 class="panel-title" id="comments-title">Comments and notes</h2>
+        <form id="comment-form" class="comment-form">
+          <label for="txt_Comment">Your comment
+            <textarea id="txt_Comment" name="txt_Comment" rows="4" maxlength="2000" required></textarea>
+          </label>
+          <div class="comment-actions">
+            <button id="submit-comment" type="submit">comment</button>
+            <button id="show-history" type="button">Show history</button>
+          </div>
+        </form>
+        <div id="blb_Comments" class="comment-pane" role="region" aria-label="Comment history" tabindex="0">
+          <p class="comment-prompt" id="comment-prompt">Select Show history to load saved comments.</p>
+        </div>
+        <p class="comment-status" id="comment-status" role="status"></p>
+      </section>
     </main>
   </body>
 </html>

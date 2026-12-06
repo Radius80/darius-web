@@ -57,7 +57,7 @@ label {
   font-weight: 600;
 }
 
-input, select {
+input, select, textarea {
   box-sizing: border-box;
   width: 100%;
   min-height: 2.75rem;
@@ -84,6 +84,86 @@ button {
 
 button:hover {
   background: #124332;
+}
+
+.panel-title {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.comment-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  align-items: end;
+}
+
+.comment-form textarea {
+  resize: vertical;
+}
+
+.comment-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.comment-actions button {
+  margin: 0;
+}
+
+#show-history {
+  color: #185741;
+  background: #eef4f0;
+}
+
+#show-history:hover {
+  background: #dcebe3;
+}
+
+.comment-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.comment-pane {
+  box-sizing: border-box;
+  height: 14rem;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  margin-top: 1rem;
+  padding: 0.85rem;
+  border: 1px solid #ceded5;
+  border-radius: 0.65rem;
+  background: #eef4f0;
+}
+
+.comment-date {
+  display: block;
+  margin: 1rem 0 0.5rem;
+  color: #466057;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.comment-date:first-of-type {
+  margin-top: 0;
+}
+
+.comment-entry {
+  margin: 0 0 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.comment-prompt, .comment-status {
+  margin: 0;
+  color: #466057;
+  font-size: 0.875rem;
+}
+
+.comment-status {
+  min-height: 1.25rem;
+  margin-top: 0.5rem;
 }
 
 .result {

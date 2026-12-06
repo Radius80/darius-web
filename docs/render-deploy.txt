@@ -33,7 +33,7 @@ HTTPS link that works while your laptop is off.
    Branch                main
    Region                Frankfurt (Germany)
    Root Directory        Leave blank
-   Build Command         npm install
+   Build Command         npm ci
    Start Command         npm start
    Instance Type         Free
 
@@ -50,12 +50,32 @@ HTTPS link that works while your laptop is off.
    without traffic and can take about a minute to wake up.
    https://render.com/docs/free
 
-4. Deploy and test from your phone
+4. Connect storage for saved comments
+
+   Render's free web service clears local files when it sleeps or
+   restarts. For comment history, create or connect a PostgreSQL database
+   that retains its data for as long as you need it. Render's free
+   PostgreSQL databases expire after 30 days.
+
+   For a Render PostgreSQL database in the same region, copy its Internal
+   Database URL. In the web service's Environment settings, set
+   DATABASE_URL to that URL and keep the value in Render. The app creates
+   the comments table when it starts.
+
+   A paid web service with a persistent disk can use SQLite instead.
+   Mount the disk at /var/data and set COMMENTS_DB_PATH to
+   /var/data/comments.sqlite.
+
+   https://render.com/docs/free
+   https://render.com/docs/postgresql-creating-connecting
+   https://render.com/docs/disks
+
+5. Deploy and test from your phone
 
    Click Deploy Web Service. When the service says Live, copy the HTTPS
    address ending in onrender.com. Turn off Wi-Fi on your phone, open
-   the link on mobile data, and check that 6 x 7 gives 42. Share that
-   same address once the test passes.
+   the link on mobile data, and check that 6 x 7 gives 42. Post a test
+   comment, reopen the page, and click Show history to find it.
 
    For later updates, push a new commit to main. Render redeploys
    automatically when Auto-Deploy is enabled.
