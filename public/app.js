@@ -79,7 +79,9 @@ async function updateComments(options, render) {
 
     render(data);
     commentsPane.scrollTop = commentsPane.scrollHeight;
-    commentStatus.textContent = saving ? 'Comment saved.' : 'History loaded.';
+    const temporary = response.headers.get('X-Comment-Storage') === 'temporary';
+    const result = saving ? 'Comment saved.' : 'History loaded.';
+    commentStatus.textContent = temporary ? `${result} Temporary history clears when the server stops.` : result;
   } catch {
     commentStatus.textContent = failureMessage;
   } finally {

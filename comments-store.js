@@ -12,7 +12,21 @@ function createTable(idType) {
   )`;
 }
 
-export async function openCommentsStore() {
+export async function openCommentsStore(diskAllocated) {
+  if (!diskAllocated) {
+    const comments = [];
+    const maxTemporaryComments = 500;
+    return {
+      list: () => comments,
+      add(comment) {
+        if (comments.length === maxTemporaryComments) {
+          comments.shift();
+        }
+        comments.push(comment);
+      },
+    };
+  }
+
   if (process.env.DATABASE_URL) {
     const { Pool } = await import('pg');
     const pool = new Pool({

@@ -1,6 +1,6 @@
 # Arithmetic Calculator
 
-A small Node.js web app with an arithmetic calculator and a comments and notes panel. The calculator runs in the browser. The server saves comments to a database, and its status is available at `GET /api/health`.
+A small Node.js web app with an arithmetic calculator and a comments and notes panel. The calculator runs in the browser. The server handles comments and reports its status at `GET /api/health`.
 
 ## Run on your laptop
 
@@ -20,7 +20,10 @@ While editing `server.js`, use `npm run dev` in place of `npm start` to restart 
 
 Enter a note and click **comment** to save it. Click **Show history** to see all saved comments, grouped by date in your browser's time zone. The newest comment appears at the bottom.
 
-Locally, the server creates `data/comments.sqlite` automatically and reuses it across restarts. To use PostgreSQL, set `DATABASE_URL` to the database connection string. See [the Render deployment guide](docs/render-deploy.txt) for hosted setup.
+Edit `diskAllocated` in [config.json](config.json), then restart the app or redeploy it.
+
+- `false` (default) keeps the latest 500 comments in server memory. Reloading the page preserves them while the server is running. Restarting, redeploying, or spinning down clears them.
+- `true` enables persistent storage. Locally, the server creates and reuses `data/comments.sqlite` by default. Set `COMMENTS_DB_PATH` to use a different SQLite file or `DATABASE_URL` to use PostgreSQL. See [the Render deployment guide](docs/render-deploy.txt) for hosted setup.
 
 The history is shared. Anyone who can open the app can read and add comments.
 
@@ -36,4 +39,5 @@ On the Ubuntu computer hosting the app, stop the server if it is already running
 | `public/styles.css` | Page styles |
 | `public/app.js` | Calculator and comments logic that runs in the browser |
 | `server.js` | HTTP server and API routes |
-| `comments-store.js` | SQLite and PostgreSQL storage for comments |
+| `config.json` | Temporary or persistent comment storage setting |
+| `comments-store.js` | In-memory, SQLite, and PostgreSQL storage for comments |

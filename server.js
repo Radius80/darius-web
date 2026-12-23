@@ -2,9 +2,13 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { openCommentsStore } from './comments-store.js';
 
-const host = process.env.HOST || '127.0.0.1';
+const host = process.env.HOST || (process.env.RENDER === 'true' ? '0.0.0.0' : '127.0.0.1');
 const port = Number(process.env.PORT || '3000');
-const comments = await openCommentsStore();
+const { diskAllocated } = JSON.parse(await readFile(new URL('./config.json', import.meta.url), 'utf8'));
+if (typeof diskAllocated !== 'boolean') {
+  throw new Error('Set diskAllocated to true or false in config.json.');
+}
+const comments = await openCommentsStore(diskAllocated);
 const maxCommentLength = 2000;
 const maxCommentRequestBytes = 16 * 1024;
 const assets = new Map([
@@ -34,8 +38,9 @@ async function handleComments(request, response) {
   }
 
   try {
+    const headers = { 'X-Comment-Storage': diskAllocated ? 'persistent' : 'temporary' };
     if (request.method !== 'POST') {
-      sendJson(response, 200, await comments.list());
+      sendJson(response, 200, await comments.list(), headers);
       return;
     }
 
@@ -72,7 +77,7 @@ async function handleComments(request, response) {
 
     const comment = { text, createdAt: new Date().toISOString() };
     await comments.add(comment);
-    sendJson(response, 201, comment);
+    sendJson(response, 201, comment, headers);
   } catch (error) {
     console.error(error);
     sendJson(response, 500, { error: 'The comment database is unavailable. Try again in a moment.' });
