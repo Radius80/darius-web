@@ -18,7 +18,7 @@ While editing `server.js`, use `npm run dev` in place of `npm start` to restart 
 
 ## Saved comments
 
-Enter a note and click **comment** to save it. Click **Show history** to see all saved comments, grouped by date in your browser's time zone. The newest comment appears at the bottom.
+Enter a note and click **Post comment** to save it. Click **Show history** to see all saved comments, grouped by date in your browser's time zone. The newest comment appears at the bottom.
 
 Edit `diskAllocated` in [config.json](config.json), then restart the app or redeploy it.
 

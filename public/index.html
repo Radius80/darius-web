@@ -4,59 +4,91 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Darius's app</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&amp;display=swap">
     <link rel="stylesheet" href="/styles.css">
     <script type="module" src="/app.js"></script>
   </head>
   <body>
-    <main>
-      <header class="app-header">
-        <h1>Darius's app</h1>
-        <h2 id="calculator-title">Arithmetic Calculator</h2>
-      </header>
-
-      <form class="panel" id="calculator" aria-labelledby="calculator-title">
-        <div class="fields">
-          <label for="first-number">First number
-            <input id="first-number" type="number" step="any" required>
-          </label>
-          <label for="operation">Operation
-            <select id="operation">
-              <option value="add">Add (+)</option>
-              <option value="subtract">Subtract (−)</option>
-              <option value="multiply">Multiply (×)</option>
-              <option value="divide">Divide (÷)</option>
-            </select>
-          </label>
-          <label for="second-number">Second number
-            <input id="second-number" type="number" step="any" required>
-          </label>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="page-width header-inner">
+        <div class="site-name">
+          <span class="civic-mark" aria-hidden="true"></span>
+          <span>Darius's app</span>
         </div>
+        <nav class="site-nav" aria-label="Main">
+          <a href="#calculator">Calculator</a>
+          <a href="#comments">Comments</a>
+        </nav>
+      </div>
+    </header>
 
-        <button type="submit">Calculate</button>
+    <main class="page-width" id="main-content" tabindex="-1">
+      <h1>Academic workspace</h1>
 
-        <div class="result">
-          <span id="result-label">Result</span>
-          <output id="result" for="first-number operation second-number" aria-labelledby="result-label">—</output>
+      <section class="notice" aria-labelledby="messaging-rule-title">
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div>
+          <h2 id="messaging-rule-title">Course messaging rule</h2>
+          <p id="messaging-rule">At least <strong>one in every five messages</strong> you post must relate to the content of the academic course you’re enrolled in.</p>
         </div>
-      </form>
+      </section>
 
-      <section class="panel" aria-labelledby="comments-title">
-        <h2 class="panel-title" id="comments-title">Comments and notes</h2>
-        <form id="comment-form" class="comment-form">
-          <label for="txt_Comment">Your comment
-            <textarea id="txt_Comment" name="txt_Comment" rows="4" maxlength="2000" required></textarea>
-          </label>
-          <div class="comment-actions">
-            <button id="submit-comment" type="submit">comment</button>
-            <button id="show-history" type="button">Show history</button>
+      <div class="workspace">
+        <form class="panel" id="calculator" aria-labelledby="calculator-title">
+          <div class="panel-header">
+            <h2 id="calculator-title">Arithmetic calculator</h2>
+          </div>
+          <div class="panel-body">
+            <div class="fields">
+              <label for="first-number">First number
+                <input id="first-number" type="number" step="any" required>
+              </label>
+              <label for="operation">Operation
+                <select id="operation">
+                  <option value="add">Add (+)</option>
+                  <option value="subtract">Subtract (−)</option>
+                  <option value="multiply">Multiply (×)</option>
+                  <option value="divide">Divide (÷)</option>
+                </select>
+              </label>
+              <label for="second-number">Second number
+                <input id="second-number" type="number" step="any" required>
+              </label>
+            </div>
+
+            <button class="calculate-button" type="submit">Calculate</button>
+
+            <div class="result">
+              <span id="result-label">Result</span>
+              <output id="result" for="first-number operation second-number" aria-labelledby="result-label">—</output>
+            </div>
           </div>
         </form>
-        <div id="blb_Comments" class="comment-pane" role="region" aria-label="Comment history" tabindex="0">
-          <p class="comment-prompt" id="comment-prompt">Select Show history to load saved comments.</p>
-        </div>
-        <p class="comment-status" id="comment-status" role="status"></p>
-      </section>
+
+        <section class="panel" id="comments" aria-labelledby="comments-title">
+          <div class="panel-header">
+            <h2 id="comments-title">Comments and notes</h2>
+          </div>
+          <div class="panel-body">
+            <form id="comment-form" class="comment-form">
+              <label for="txt_Comment">Your comment
+                <textarea id="txt_Comment" name="txt_Comment" rows="4" maxlength="2000" aria-describedby="messaging-rule" required></textarea>
+              </label>
+              <div class="comment-actions">
+                <button id="submit-comment" type="submit">Post comment</button>
+                <button id="show-history" type="button">Show history</button>
+              </div>
+            </form>
+            <div class="history">
+              <h3 id="history-title">Comment history</h3>
+              <div id="blb_Comments" class="comment-pane" role="region" aria-labelledby="history-title" tabindex="0">
+                <p class="comment-prompt" id="comment-prompt">Select Show history to load saved comments.</p>
+              </div>
+              <p class="comment-status" id="comment-status" role="status"></p>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   </body>
 </html>
