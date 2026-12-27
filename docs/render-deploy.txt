@@ -1,5 +1,5 @@
-Deploy Darius's app on Render
-===========================
+Deploy COSASSC on Render
+========================
 
 Your app is already on GitHub in the private Radius80/darius-web repo.
 Render will pull the main branch, run the app, and give you a public
@@ -28,7 +28,7 @@ HTTPS link that works while your laptop is off.
 
 3. Fill in the web service settings
 
-   Name                  darius-web (or another available name)
+   Name                  cosassc
    Language              Node
    Branch                main
    Region                Frankfurt (Germany)

@@ -64,8 +64,16 @@ body {
   font-weight: 700;
 }
 
+.site-name-full {
+  display: block;
+  color: #e4edf4;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
 .civic-mark {
   position: relative;
+  flex-shrink: 0;
   width: 2.25rem;
   height: 2.25rem;
   border: 1px solid #688298;

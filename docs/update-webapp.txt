@@ -1,5 +1,5 @@
-Update Darius's app
-=================
+Update the COSASSC website
+==========================
 
 The everyday workflow is to edit the app on your laptop, test it, save
 your changes in a Git commit, and push that commit to GitHub. Render
