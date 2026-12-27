@@ -23,13 +23,14 @@ const assets = new Map([
 ]);
 
 async function loadStudents() {
-  const path = process.env.LOGIN_DETAILS_PATH || new URL('./data/LoginDetails.txt', import.meta.url);
+  const rosterFile = 'static_data/LoginDetails.txt';
+  const path = process.env.LOGIN_DETAILS_PATH || new URL(rosterFile, import.meta.url);
   let file;
   try {
     file = await readFile(path, 'utf8');
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    console.warn('Student roster file is missing. Set LOGIN_DETAILS_PATH or add data/LoginDetails.txt.');
+    console.warn(`Student roster file is missing at ${path}. Check LOGIN_DETAILS_PATH or add ${rosterFile}.`);
     return new Map();
   }
 

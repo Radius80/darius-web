@@ -18,9 +18,9 @@ While editing `server.js`, use `npm run dev` in place of `npm start` to restart 
 
 ## Student sign-in
 
-Sign in with a name and student number from `data/LoginDetails.txt`. The first line is `Name|||StudentNumber`, followed by one student per line using the same `|||` separator. Restart the server after editing the roster. Set `LOGIN_DETAILS_PATH` to load the roster from a different location.
+Sign in with a name and student number from `static_data/LoginDetails.txt`. The first line is `Name|||StudentNumber`, followed by one student per line using the same `|||` separator. Restart the server after editing the roster. Set `LOGIN_DETAILS_PATH` to load the roster from a different location.
 
-The server verifies the pair and uses the roster spelling of the name on comments. A session lasts up to eight hours or until the student signs out or the server restarts. Keep the roster in the ignored `data/` directory locally and use a secret file when [deploying to Render](docs/render-deploy.txt).
+The server verifies the pair and uses the roster spelling of the name on comments. A session lasts up to eight hours or until the student signs out or the server restarts. For a demo, see the [Render deployment guide](docs/render-deploy.txt) for how to deploy a roster with test entries.
 
 ## Saved comments
 

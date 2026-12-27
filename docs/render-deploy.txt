@@ -73,10 +73,14 @@ HTTPS link that works while your laptop is off.
 
 5. Add the student roster
 
-   In the service's Environment settings, add a Secret File named
-   LoginDetails.txt and paste in the contents of data/LoginDetails.txt.
-   Set LOGIN_DETAILS_PATH to /etc/secrets/LoginDetails.txt in the service's
-   environment variables. The local data/ directory is ignored by Git.
+   For a demo, include static_data/LoginDetails.txt with test entries in
+   the commit you deploy. Remove LOGIN_DETAILS_PATH from the service's
+   environment variables to use that file. The app can read it on Render
+   Free with "diskAllocated": false.
+
+   To load a roster separately, use a Secret File named LoginDetails.txt
+   and set LOGIN_DETAILS_PATH to /etc/secrets/LoginDetails.txt in the
+   service's environment variables.
    https://render.com/docs/configure-environment-variables#secret-files
 
 6. Deploy and test from your phone
