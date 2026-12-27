@@ -44,7 +44,107 @@ const commentStatus = document.querySelector('#comment-status');
 const formatCommentDate = new Intl.DateTimeFormat(undefined, { dateStyle: 'long' });
 let lastCommentDate;
 
-function appendComment({ text, createdAt }) {
+const loginPanel = document.querySelector('#login-panel');
+const loginForm = document.querySelector('#login-form');
+const nameInput = document.querySelector('#student-name');
+const studentNumberInput = document.querySelector('#student-number');
+const signInButton = document.querySelector('#sign-in');
+const loginStatus = document.querySelector('#login-status');
+const siteNav = document.querySelector('#site-nav');
+const workspaceContent = document.querySelector('#workspace-content');
+const workspaceTitle = document.querySelector('#workspace-title');
+const signedInName = document.querySelector('#signed-in-name');
+const signOutButton = document.querySelector('#sign-out');
+const signOutStatus = document.querySelector('#sign-out-status');
+
+function showWorkspace(name) {
+  loginForm.reset();
+  loginStatus.textContent = '';
+  loginPanel.hidden = true;
+  signedInName.textContent = `Signed in as ${name}`;
+  siteNav.hidden = false;
+  workspaceContent.hidden = false;
+}
+
+function showLogin(message = '') {
+  workspaceContent.hidden = true;
+  siteNav.hidden = true;
+  signedInName.textContent = '';
+  signOutStatus.textContent = '';
+  commentForm.reset();
+  commentStatus.textContent = '';
+  commentPrompt.hidden = false;
+  commentPrompt.textContent = 'Select Show history to load saved comments.';
+  commentsPane.replaceChildren(commentPrompt);
+  lastCommentDate = undefined;
+  loginPanel.hidden = false;
+  loginStatus.textContent = message;
+  nameInput.focus();
+}
+
+function setWorkspaceBusy(busy) {
+  commentButton.disabled = busy;
+  historyButton.disabled = busy;
+  signOutButton.disabled = busy;
+}
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (signInButton.disabled) return;
+  signInButton.disabled = true;
+  loginStatus.textContent = 'Signing in…';
+
+  try {
+    const response = await fetch('/api/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: nameInput.value, studentNumber: studentNumberInput.value }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      loginStatus.textContent = data.error || 'Could not sign in. Try again.';
+      return;
+    }
+
+    showWorkspace(data.name);
+    workspaceTitle.focus();
+  } catch {
+    loginStatus.textContent = 'Could not sign in. Try again.';
+  } finally {
+    signInButton.disabled = false;
+  }
+});
+
+signOutButton.addEventListener('click', async () => {
+  setWorkspaceBusy(true);
+  signOutStatus.textContent = '';
+
+  try {
+    const response = await fetch('/api/session', { method: 'DELETE' });
+    if (!response.ok) throw new Error('Sign-out request failed');
+    showLogin();
+  } catch {
+    signOutStatus.textContent = 'Could not sign out. Try again.';
+  } finally {
+    setWorkspaceBusy(false);
+  }
+});
+
+async function restoreSession() {
+  try {
+    const response = await fetch('/api/session');
+    if (response.status === 401) return;
+    if (!response.ok) throw new Error('Session request failed');
+    const { name } = await response.json();
+    showWorkspace(name);
+  } catch {
+    loginStatus.textContent = 'Could not check your sign-in. You can try signing in below.';
+  } finally {
+    signInButton.disabled = false;
+  }
+}
+
+function appendComment({ text, createdAt, author }) {
   const timestamp = new Date(createdAt);
   const date = timestamp.toDateString();
   if (date !== lastCommentDate) {
@@ -58,19 +158,24 @@ function appendComment({ text, createdAt }) {
 
   const entry = document.createElement('p');
   entry.className = 'comment-entry';
-  entry.textContent = `user-${text}`;
+  const name = document.createElement('strong');
+  name.textContent = author || 'Unknown author';
+  entry.append(name, `: ${text}`);
   commentsPane.append(entry);
 }
 
 async function updateComments(options, render) {
   const saving = options?.method === 'POST';
   const failureMessage = saving ? 'Could not save the comment.' : 'Could not load comment history.';
-  commentButton.disabled = true;
-  historyButton.disabled = true;
+  setWorkspaceBusy(true);
   commentStatus.textContent = saving ? 'Saving comment…' : 'Loading history…';
 
   try {
     const response = await fetch('/api/comments', options);
+    if (response.status === 401) {
+      showLogin('Your session ended. Sign in to continue.');
+      return;
+    }
     const data = await response.json();
     if (!response.ok) {
       commentStatus.textContent = data.error || failureMessage;
@@ -85,8 +190,7 @@ async function updateComments(options, render) {
   } catch {
     commentStatus.textContent = failureMessage;
   } finally {
-    commentButton.disabled = false;
-    historyButton.disabled = false;
+    setWorkspaceBusy(false);
   }
 }
 
@@ -121,3 +225,5 @@ historyButton.addEventListener('click', () => {
     history.forEach(appendComment);
   });
 });
+
+restoreSession();

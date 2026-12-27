@@ -71,12 +71,21 @@ HTTPS link that works while your laptop is off.
    https://render.com/docs/postgresql-creating-connecting
    https://render.com/docs/disks
 
-5. Deploy and test from your phone
+5. Add the student roster
+
+   In the service's Environment settings, add a Secret File named
+   LoginDetails.txt and paste in the contents of data/LoginDetails.txt.
+   Set LOGIN_DETAILS_PATH to /etc/secrets/LoginDetails.txt in the service's
+   environment variables. The local data/ directory is ignored by Git.
+   https://render.com/docs/configure-environment-variables#secret-files
+
+6. Deploy and test from your phone
 
    Click Deploy Web Service. When the service says Live, copy the HTTPS
    address ending in onrender.com. Turn off Wi-Fi on your phone, open
-   the link on mobile data, and check that 6 x 7 gives 42. Post a test
-   comment, reopen the page, and click Show history to find it.
+   the link on mobile data, sign in with a roster entry, and check that
+   6 x 7 gives 42. Post a test comment, reopen the page, and click Show
+   history to find the comment with the student's name.
 
    For later updates, push a new commit to main. Render redeploys
    automatically when Auto-Deploy is enabled.

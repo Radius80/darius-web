@@ -16,6 +16,12 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser. Keep the te
 
 While editing `server.js`, use `npm run dev` in place of `npm start` to restart the server automatically after saving. Refresh the browser to see changes to files in `public/`.
 
+## Student sign-in
+
+Sign in with a name and student number from `data/LoginDetails.txt`. The first line is `Name|||StudentNumber`, followed by one student per line using the same `|||` separator. Restart the server after editing the roster. Set `LOGIN_DETAILS_PATH` to load the roster from a different location.
+
+The server verifies the pair and uses the roster spelling of the name on comments. A session lasts up to eight hours or until the student signs out or the server restarts. Keep the roster in the ignored `data/` directory locally and use a secret file when [deploying to Render](docs/render-deploy.txt).
+
 ## Saved comments
 
 Enter a note and click **Post comment** to save it. Click **Show history** to see all saved comments, grouped by date in your browser's time zone. The newest comment appears at the bottom.
@@ -25,7 +31,7 @@ Edit `diskAllocated` in [config.json](config.json), then restart the app or rede
 - `false` (default) keeps the latest 500 comments in server memory. Reloading the page preserves them while the server is running. Restarting, redeploying, or spinning down clears them.
 - `true` enables persistent storage. Locally, the server creates and reuses `data/comments.sqlite` by default. Set `COMMENTS_DB_PATH` to use a different SQLite file or `DATABASE_URL` to use PostgreSQL. See [the Render deployment guide](docs/render-deploy.txt) for hosted setup.
 
-The history is shared. Anyone who can open the app can read and add comments.
+Signed-in students share the comment history. Comments saved before sign-in was added display **Unknown author**.
 
 ## Open from another device on your Wi-Fi
 
