@@ -50,15 +50,16 @@ HTTPS link that works while your laptop is off.
    without traffic and can take about a minute to wake up.
    https://render.com/docs/free
 
-4. Choose comment storage in config.json
+4. Choose storage for comments and rules in config.json
 
    With "diskAllocated": false, the app works on Render Free and keeps
-   the latest 500 comments in memory. History resets when the service
-   spins down, restarts, or redeploys. The app ignores DATABASE_URL
-   and COMMENTS_DB_PATH in this mode.
+   the latest 500 comments in memory along with rule suggestions, votes,
+   and approved additions. These reset when the service spins down,
+   restarts, or redeploys. The app ignores DATABASE_URL and COMMENTS_DB_PATH
+   in this mode.
 
-   To keep history across restarts, set "diskAllocated": true and
-   configure one of these storage options in Render before redeploying.
+   To keep comments and rule changes across restarts, set "diskAllocated": true
+   and configure one of these storage options in Render before redeploying.
 
    - SQLite on a paid web service with a persistent disk. Mount the disk
      at /var/data and set COMMENTS_DB_PATH to /var/data/comments.sqlite.
@@ -82,6 +83,9 @@ HTTPS link that works while your laptop is off.
    and set LOGIN_DETAILS_PATH to /etc/secrets/LoginDetails.txt in the
    service's environment variables.
    https://render.com/docs/configure-environment-variables#secret-files
+
+   To enable voting, use the header Name|||StudentNumber|||Role and set
+   each person's role to admin or student. Only admins vote on suggestions.
 
 6. Deploy and test from your phone
 

@@ -1,7 +1,3 @@
-import { mkdir } from 'node:fs/promises';
-import { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
 const selectComments = 'SELECT body AS text, created_at AS "createdAt", author_name AS author FROM comments ORDER BY created_at, id';
 
 function createTable(idType) {
@@ -13,7 +9,7 @@ function createTable(idType) {
   )`;
 }
 
-export async function openCommentsStore(diskAllocated) {
+export async function openCommentsStore(diskAllocated, database) {
   if (!diskAllocated) {
     const comments = [];
     const maxTemporaryComments = 500;
@@ -28,13 +24,9 @@ export async function openCommentsStore(diskAllocated) {
     };
   }
 
-  if (process.env.DATABASE_URL) {
-    const { Pool } = await import('pg');
-    const pool = new Pool({
-      connectionString: process.env.DATABASE_URL,
-      connectionTimeoutMillis: 5000,
-    });
-    pool.on('error', (error) => console.error('PostgreSQL connection error:', error));
+  if (!database) return null;
+  const { pool, sqlite } = database;
+  if (pool) {
     await pool.query(createTable('BIGINT GENERATED ALWAYS AS IDENTITY'));
     await pool.query('ALTER TABLE comments ADD COLUMN IF NOT EXISTS author_name TEXT');
 
@@ -49,32 +41,21 @@ export async function openCommentsStore(diskAllocated) {
     };
   }
 
-  // Render's default filesystem can lose its contents when the service stops.
-  if (process.env.RENDER === 'true' && !process.env.COMMENTS_DB_PATH) {
-    return null;
-  }
-
-  const path = process.env.COMMENTS_DB_PATH
-    || fileURLToPath(new URL('./data/comments.sqlite', import.meta.url));
-  await mkdir(dirname(path), { recursive: true });
-  const { DatabaseSync } = await import('node:sqlite');
-  const database = new DatabaseSync(path);
-  database.exec('PRAGMA busy_timeout = 5000');
-  database.exec('BEGIN IMMEDIATE');
+  sqlite.exec('BEGIN IMMEDIATE');
   try {
-    database.exec(createTable('INTEGER'));
-    const columns = database.prepare('PRAGMA table_info(comments)').all();
+    sqlite.exec(createTable('INTEGER'));
+    const columns = sqlite.prepare('PRAGMA table_info(comments)').all();
     if (!columns.some((column) => column.name === 'author_name')) {
-      database.exec('ALTER TABLE comments ADD COLUMN author_name TEXT');
+      sqlite.exec('ALTER TABLE comments ADD COLUMN author_name TEXT');
     }
-    database.exec('COMMIT');
+    sqlite.exec('COMMIT');
   } catch (error) {
-    database.close();
+    sqlite.close();
     throw error;
   }
 
-  const list = database.prepare(selectComments);
-  const insert = database.prepare('INSERT INTO comments (body, created_at, author_name) VALUES (?, ?, ?)');
+  const list = sqlite.prepare(selectComments);
+  const insert = sqlite.prepare('INSERT INTO comments (body, created_at, author_name) VALUES (?, ?, ?)');
   return {
     list: () => list.all(),
     add: ({ text, createdAt, author }) => insert.run(text, createdAt, author),

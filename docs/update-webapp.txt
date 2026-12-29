@@ -22,13 +22,20 @@ then deploys the update to the existing onrender.com link.
    Open the ScotlandJob folder in your editor. Pick the file that matches
    what you want to change.
 
-   public/index.html   Page text and layout
-   public/styles.css   Colours, fonts, and spacing
-   public/app.js       Calculator behaviour
-   server.js           Node.js server and API routes
+   public/index.html           Calculator page
+   public/message-board.html   Message board page
+   public/ground-rules.html    Ground rules page
+   public/styles.css           Colours, fonts, and spacing
+   public/calculator.js        Calculator behaviour
+   public/message-board.js     Posting comments and displaying history
+   public/ground-rules.js      Suggestions and voting
+   static_data/GroundRules.txt  Default rules
+   public/session.js           Student sign-in and sign-out
+   server.js                   Node.js server and API routes
 
-   For a first edit, try changing the words inside the h1 heading in
-   public/index.html. Save the file, then start the local server.
+   For a first edit, try changing the calculator heading with the
+   workspace-title ID in public/index.html. Save the file, then start the
+   local server.
 
    npm run dev
 

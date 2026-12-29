@@ -121,7 +121,8 @@ body {
   text-underline-offset: 0.25em;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
   color: #fff;
   text-decoration-thickness: 2px;
 }
@@ -214,11 +215,8 @@ h1 {
   margin: 0;
 }
 
-.workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: start;
-  gap: clamp(1rem, 3vw, 1.5rem);
+#calculator {
+  max-width: 32rem;
 }
 
 .panel {
@@ -230,19 +228,8 @@ h1 {
   box-shadow: 0 2px 4px #1429420b;
 }
 
-.panel-header,
 .panel-body {
   padding: 1.25rem var(--panel-padding);
-}
-
-.panel-header {
-  border-bottom: 1px solid var(--border);
-}
-
-.panel-header h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  line-height: 1.25;
 }
 
 .fields,
@@ -322,7 +309,7 @@ button:disabled {
   margin-top: 1.5rem;
 }
 
-.history h3 {
+.history h2 {
   margin: 0 0 0.5rem;
   font-size: 1rem;
 }
@@ -365,6 +352,113 @@ button:disabled {
   margin-top: 0.5rem;
 }
 
+.rules-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.rules-heading {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.rules-status:not(:empty) {
+  margin-bottom: 0.75rem;
+}
+
+.current-rules,
+.rule-suggestions {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.current-rules {
+  margin: 0.75rem 0 0;
+  counter-reset: ground-rule;
+}
+
+.current-rules > li,
+.rule-suggestion {
+  padding: 0.85rem clamp(0.75rem, 2vw, 1rem);
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.current-rules > li {
+  display: grid;
+  grid-template-columns: minmax(1.5rem, max-content) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem;
+  border-inline-start: 3px solid var(--blue);
+  counter-increment: ground-rule;
+}
+
+.current-rules > li::before {
+  display: grid;
+  min-height: 1.5rem;
+  padding-inline: 0.25rem;
+  place-items: center;
+  border-radius: 2px;
+  color: var(--blue);
+  background: #e4edf4;
+  content: counter(ground-rule);
+  font-size: 0.875rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.current-rules > li,
+.rule-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rules-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.rules-info,
+.rule-form,
+.rule-form .rules-actions,
+#no-suggestions {
+  margin-top: 0.75rem;
+}
+
+.rule-suggestions {
+  margin: 0;
+}
+
+.rule-suggestions:not(:empty) {
+  margin-top: 0.75rem;
+}
+
+.rule-text {
+  margin: 0 0 0.25rem;
+}
+
+.rule-vote-actions {
+  margin-top: 0.5rem;
+}
+
+.secondary-button {
+  color: var(--blue);
+  background: var(--surface);
+}
+
+.secondary-button:hover {
+  background: #eaf1f7;
+}
+
+.secondary-button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--blue);
+}
+
 .result {
   display: grid;
   gap: 0.2rem;
@@ -396,10 +490,4 @@ output.error {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
-}
-
-@media (max-width: 46rem) {
-  .workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

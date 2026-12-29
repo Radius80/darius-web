@@ -12,7 +12,7 @@ npm ci
 npm start
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser. Keep the terminal running while you use the app. Press **Ctrl+C** in that terminal to stop it.
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser. After sign-in, the navigation links to Calculator, Message board, and Ground rules. Keep the terminal running while you use the app. Press **Ctrl+C** in that terminal to stop it.
 
 While editing `server.js`, use `npm run dev` in place of `npm start` to restart the server automatically after saving. Refresh the browser to see changes to files in `public/`.
 
@@ -24,7 +24,7 @@ The server verifies the pair and uses the roster spelling of the name on comment
 
 ## Saved comments
 
-Enter a note and click **Post comment** to save it. Click **Show history** to see all saved comments, grouped by date in your browser's time zone. The newest comment appears at the bottom.
+On the **Message board** page, enter a note and click **Post comment** to save it. Click **Show history** to see all saved comments, grouped by date in your browser's time zone. The newest comment appears at the bottom.
 
 Edit `diskAllocated` in [config.json](config.json), then restart the app or redeploy it.
 
@@ -32,6 +32,14 @@ Edit `diskAllocated` in [config.json](config.json), then restart the app or rede
 - `true` enables persistent storage. Locally, the server creates and reuses `data/comments.sqlite` by default. Set `COMMENTS_DB_PATH` to use a different SQLite file or `DATABASE_URL` to use PostgreSQL. See [the Render deployment guide](docs/render-deploy.txt) for hosted setup.
 
 Signed-in students share the comment history. Comments saved before sign-in was added display **Unknown author**.
+
+## Ground rules
+
+The **Ground rules** page lists the three rules in `static_data/GroundRules.txt` first. Any signed-in student can suggest a new rule. Each admin can vote yes or no on a suggestion and can change that vote until the rule is approved. The yes percentage uses the total number of admins, including those who have yet to vote. More than 50% yes adds the suggestion to the current rules.
+
+To assign admins, use the roster header `Name|||StudentNumber|||Role` and give every row a role of `admin` or `student`. Restart the server after editing the roster. The original two-column format still works for student sign-in.
+
+Suggestions, votes, and approved additions use the `diskAllocated` setting and the same SQLite or PostgreSQL database as comments. With `false`, changes are shared while the server is running and clear when it restarts. The three rules from the text file are always loaded.
 
 ## Open from another device on your Wi-Fi
 
@@ -41,9 +49,15 @@ On the Ubuntu computer hosting the app, stop the server if it is already running
 
 | File | Purpose |
 | --- | --- |
-| `public/index.html` | Page layout and text |
+| `public/index.html` | Calculator page |
+| `public/message-board.html` | Message board page |
+| `public/ground-rules.html` | Ground rules page |
 | `public/styles.css` | Page styles |
-| `public/app.js` | Calculator and comments logic that runs in the browser |
+| `public/calculator.js` | Calculator logic |
+| `public/message-board.js` | Posting comments and displaying history |
+| `public/ground-rules.js` | Displaying, suggesting, and voting on rules |
+| `public/session.js` | Shared student sign-in and sign-out |
 | `server.js` | HTTP server and API routes |
-| `config.json` | Temporary or persistent comment storage setting |
+| `config.json` | Temporary or persistent storage for comments and rules |
 | `comments-store.js` | In-memory, SQLite, and PostgreSQL storage for comments |
+| `ground-rules-store.js` | Storage for rule suggestions and votes |

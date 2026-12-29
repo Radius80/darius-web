@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ground rules | COSASSC.onrender.com</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/ground-rules.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="page-width header-inner">
+        <div class="site-name">
+          <span class="civic-mark" aria-hidden="true"></span>
+          <span>
+            COSASSC.onrender.com
+            <small class="site-name-full">Council of South African Student Science Community</small>
+          </span>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Main" hidden>
+          <a href="/">Calculator</a>
+          <a href="/message-board">Message board</a>
+          <a href="/ground-rules" aria-current="page">Ground rules</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-width" id="main-content" tabindex="-1">
+      <section class="login-panel" id="login-panel" aria-labelledby="login-title">
+        <h1 id="login-title">Student sign-in</h1>
+        <form class="panel panel-body" id="login-form" action="/api/session" method="post">
+          <div class="fields">
+            <label for="student-name">Name
+              <input id="student-name" name="name" type="text" autocomplete="username" required>
+            </label>
+            <label for="student-number">Student number
+              <input id="student-number" name="studentNumber" type="password" inputmode="numeric" autocomplete="current-password" required>
+            </label>
+            <button id="sign-in" type="submit" disabled>Sign in</button>
+          </div>
+          <p class="form-status" id="login-status" role="status"></p>
+        </form>
+      </section>
+
+      <div id="workspace-content" hidden>
+        <div class="workspace-heading">
+          <h1 id="workspace-title" tabindex="-1">Ground rules</h1>
+          <div class="student-session">
+            <span id="signed-in-name"></span>
+            <button id="sign-out" type="button">Sign out</button>
+          </div>
+        </div>
+        <p class="form-status" id="sign-out-status" role="status"></p>
+        <p class="form-status rules-status" id="rules-status" role="status"></p>
+
+        <div class="rules-layout">
+          <section class="panel panel-body" aria-labelledby="current-rules-title">
+            <h2 class="rules-heading" id="current-rules-title" tabindex="-1">Current rules</h2>
+            <ol class="current-rules" id="current-rules" role="list"></ol>
+          </section>
+
+          <section class="panel panel-body" aria-labelledby="suggested-rules-title">
+            <div class="rules-actions">
+              <h2 class="rules-heading" id="suggested-rules-title">Suggested rules</h2>
+              <button id="suggest-rule" type="button" aria-expanded="false" aria-controls="rule-form" disabled>Suggest a new rule</button>
+            </div>
+            <p class="form-status rules-info" id="rules-info"></p>
+            <form class="rule-form" id="rule-form" hidden>
+              <label for="rule-text">Proposed rule
+                <textarea id="rule-text" name="text" rows="3" maxlength="2000" required></textarea>
+              </label>
+              <div class="rules-actions">
+                <button type="submit">Submit suggestion</button>
+                <button class="secondary-button" id="cancel-rule" type="button">Cancel</button>
+              </div>
+            </form>
+            <p class="form-status" id="no-suggestions" hidden>No rules have been suggested yet.</p>
+            <ul class="rule-suggestions" id="rule-suggestions" role="list"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <template id="rule-suggestion-template">
+      <li class="rule-suggestion">
+        <p class="rule-text"></p>
+        <p class="form-status rule-votes"></p>
+        <div class="rules-actions rule-vote-actions">
+          <button class="secondary-button" type="button" data-vote="yes" aria-pressed="false">Vote yes</button>
+          <button class="secondary-button" type="button" data-vote="no" aria-pressed="false">Vote no</button>
+        </div>
+      </li>
+    </template>
+  </body>
+</html>
