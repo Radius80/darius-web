@@ -72,20 +72,21 @@ HTTPS link that works while your laptop is off.
    https://render.com/docs/postgresql-creating-connecting
    https://render.com/docs/disks
 
-5. Add the student roster
+5. Add the sign-in roster
 
-   For a demo, include static_data/LoginDetails.txt with test entries in
-   the commit you deploy. Remove LOGIN_DETAILS_PATH from the service's
-   environment variables to use that file. The app can read it on Render
-   Free with "diskAllocated": false.
+   For a demo, include static_data/AdminLoginDetails.txt with test entries
+   in the commit you deploy. Remove ADMIN_LOGIN_DETAILS_PATH and the
+   legacy LOGIN_DETAILS_PATH from the service's environment variables to
+   use that file. The app can read it with "diskAllocated": false.
 
-   To load a roster separately, use a Secret File named LoginDetails.txt
-   and set LOGIN_DETAILS_PATH to /etc/secrets/LoginDetails.txt in the
-   service's environment variables.
+   To load a roster separately, use a Secret File named AdminLoginDetails.txt
+   and set ADMIN_LOGIN_DETAILS_PATH to /etc/secrets/AdminLoginDetails.txt in
+   the service's environment variables.
    https://render.com/docs/configure-environment-variables#secret-files
 
-   To enable voting, use the header Name|||StudentNumber|||Role and set
-   each person's role to admin or student. Only admins vote on suggestions.
+   The bundled roster gives every account the admin role. For a custom
+   roster, use the header Name|||StudentNumber|||Role and set each role to
+   admin or student. Only admins vote on suggestions.
 
 6. Deploy and test from your phone
 

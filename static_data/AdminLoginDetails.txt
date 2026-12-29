@@ -1,0 +1,5 @@
+Name|||StudentNumber|||Role
+Les'ego|||00000001|||admin
+Kita|||00000000|||admin
+Darius|||10064178|||admin
+Chandre|||00000002|||admin

@@ -40,14 +40,16 @@ const assets = new Map([
 ]);
 
 async function loadStudents() {
-  const rosterFile = 'static_data/LoginDetails.txt';
-  const path = process.env.LOGIN_DETAILS_PATH || new URL(rosterFile, import.meta.url);
+  const adminRosterFile = 'static_data/AdminLoginDetails.txt';
+  const rosterPath = process.env.ADMIN_LOGIN_DETAILS_PATH
+    || process.env.LOGIN_DETAILS_PATH
+    || new URL(adminRosterFile, import.meta.url);
   let file;
   try {
-    file = await readFile(path, 'utf8');
+    file = await readFile(rosterPath, 'utf8');
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    console.warn(`Student roster file is missing at ${path}. Check LOGIN_DETAILS_PATH or add ${rosterFile}.`);
+    console.warn(`Sign-in roster is missing at ${rosterPath}. Check ADMIN_LOGIN_DETAILS_PATH or add ${adminRosterFile}.`);
     return new Map();
   }
 

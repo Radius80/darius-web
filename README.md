@@ -18,7 +18,9 @@ While editing `server.js`, use `npm run dev` in place of `npm start` to restart 
 
 ## Student sign-in
 
-Sign in with a name and student number from `static_data/LoginDetails.txt`. The first line is `Name|||StudentNumber`, followed by one student per line using the same `|||` separator. Restart the server after editing the roster. Set `LOGIN_DETAILS_PATH` to load the roster from a different location.
+Sign in with a name and student number from `static_data/AdminLoginDetails.txt`. The first line is `Name|||StudentNumber|||Role`. Each account in the bundled roster has the `admin` role. Restart the server after editing the roster.
+
+Set `ADMIN_LOGIN_DETAILS_PATH` to load a roster from a different location. The server still accepts `LOGIN_DETAILS_PATH` if the new variable is unset.
 
 The server verifies the pair and uses the roster spelling of the name on comments. A session lasts up to eight hours or until the student signs out or the server restarts. For a demo, see the [Render deployment guide](docs/render-deploy.txt) for how to deploy a roster with test entries.
 
@@ -37,7 +39,7 @@ Signed-in students share the comment history. Comments saved before sign-in was 
 
 The **Ground rules** page lists the three rules in `static_data/GroundRules.txt` first. Any signed-in student can suggest a new rule. Each admin can vote yes or no on a suggestion and can change that vote until the rule is approved. The yes percentage uses the total number of admins, including those who have yet to vote. More than 50% yes adds the suggestion to the current rules.
 
-To assign admins, use the roster header `Name|||StudentNumber|||Role` and give every row a role of `admin` or `student`. Restart the server after editing the roster. The original two-column format still works for student sign-in.
+For a custom roster, use `admin` for accounts that can vote and `student` for other accounts. Entries in the original two-column format have the `student` role.
 
 Suggestions, votes, and approved additions use the `diskAllocated` setting and the same SQLite or PostgreSQL database as comments. With `false`, changes are shared while the server is running and clear when it restarts. The three rules from the text file are always loaded.
 

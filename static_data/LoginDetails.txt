@@ -1,5 +1,0 @@
-Name|||StudentNumber
-Les'ego|||00000001
-Kita|||00000000
-Darius|||10064178
-Chandre|||00000002
