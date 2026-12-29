@@ -25,6 +25,7 @@ const admins = new Set([...students]
 const sessions = new Map();
 const sessionCookieName = 'student_session';
 const sessionLifetimeSeconds = 8 * 60 * 60;
+const commentSubscribers = new Set();
 const maxCommentLength = 2000;
 const maxRuleLength = 2000;
 const maxJsonRequestBytes = 16 * 1024;
@@ -214,10 +215,52 @@ async function handleComments(request, response) {
     const comment = { text, createdAt: new Date().toISOString(), author };
     await comments.add(comment);
     sendJson(response, 201, comment, headers);
+    for (const notify of commentSubscribers) notify();
   } catch (error) {
     console.error(error);
     sendJson(response, 500, { error: 'The comment database is unavailable. Try again in a moment.' });
   }
+}
+
+function handleCommentEvents(request, response) {
+  if (request.method !== 'GET') {
+    sendJson(response, 405, { error: 'Method not allowed.' }, { Allow: 'GET' });
+    return;
+  }
+  if (!getStudentSession(request)) {
+    sendJson(response, 401, { error: 'Sign in to view comments.' });
+    return;
+  }
+  if (!comments) {
+    sendJson(response, 503, { error: 'Comment storage is not configured on this server.' });
+    return;
+  }
+
+  response.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-store, no-transform',
+    'X-Accel-Buffering': 'no',
+  });
+
+  function sendEvent(event) {
+    if (response.destroyed || response.writableEnded) return;
+    if (response.writableNeedDrain) {
+      response.destroy();
+    } else if (!getStudentSession(request)) {
+      response.end('event: session-ended\ndata: {}\n\n');
+    } else {
+      response.write(event);
+    }
+  }
+
+  const notify = () => sendEvent('event: comments-changed\ndata: {}\n\n');
+  const heartbeat = setInterval(() => sendEvent(': keep-alive\n\n'), 20_000);
+  commentSubscribers.add(notify);
+  response.once('close', () => {
+    clearInterval(heartbeat);
+    commentSubscribers.delete(notify);
+  });
+  response.write(': connected\n\n');
 }
 
 async function groundRulesView(studentNumber) {
@@ -318,6 +361,11 @@ const server = createServer(async (request, response) => {
 
   if (path === '/api/comments') {
     await handleComments(request, response);
+    return;
+  }
+
+  if (path === '/api/comments/events') {
+    handleCommentEvents(request, response);
     return;
   }
 

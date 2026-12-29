@@ -26,7 +26,7 @@ The server verifies the pair and uses the roster spelling of the name on comment
 
 ## Saved comments
 
-On the **Message board** page, enter a note and click **Post comment** to save it. Click **Show history** to see all saved comments, grouped by date in your browser's time zone. The newest comment appears at the bottom.
+On the **Message board** page, enter a note and click **Post comment** to save it. The board loads your shared history when you open it and shows new posts as they arrive. Comments are grouped by date in your browser's time zone, with the newest at the bottom. Use **Refresh history** to reload manually.
 
 Edit `diskAllocated` in [config.json](config.json), then restart the app or redeploy it.
 

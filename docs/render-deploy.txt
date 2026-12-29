@@ -93,8 +93,8 @@ HTTPS link that works while your laptop is off.
    Click Deploy Web Service. When the service says Live, copy the HTTPS
    address ending in onrender.com. Turn off Wi-Fi on your phone, open
    the link on mobile data, sign in with a roster entry, and check that
-   6 x 7 gives 42. Post a test comment, reopen the page, and click Show
-   history to find the comment with the student's name.
+   6 x 7 gives 42. Open the message board in two signed-in browsers. Post
+   a test comment in one and check that it appears in both.
 
    For later updates, push a new commit to main. Render redeploys
    automatically when Auto-Deploy is enabled.
